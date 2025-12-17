@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Receipt</title>
+</head>
+<body>
+    <script src="./pos.js"></script>
+    <script>
+        document.write(
+        new PosReceipt()
+            .text('Store Name\n', ['center', 'big', 'bold'])
+            .text('123 Main St.\n', ['center'])
+            .breakLine(3)
+            .leftAlign()
+            .text('Item 1: $10.00\n')
+            .text('Item 2: $15.00\n')
+            .divider()
+            .text('Total: $25.00\n', ['right', PosReceipt.Styles.BOLD])
+            .breakLine(2)
+            .cutPaper()
+            .text('Thank you for your purchase!\n', ['center'])
+            .openCashDrawer()
+            .build()
+            .map(l => l.replace(/\n/g, '<br>'))
+        );
+    </script>
+</body>
+</html>
